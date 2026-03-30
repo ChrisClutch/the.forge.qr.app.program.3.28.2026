@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forge.AI — Launch Action Plan</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F8FAFC; color: #334155; line-height: 1.6; }
+
+  .header { background: linear-gradient(135deg, #1B2A4A, #2C3E6B); padding: 40px; text-align: center; }
+  .header h1 { color: #C75B12; font-size: 36px; letter-spacing: 3px; }
+  .header p { color: rgba(255,255,255,0.7); font-size: 16px; margin-top: 8px; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 32px 24px; }
+
+  .phase-banner { background: #C75B12; color: white; padding: 16px 24px; border-radius: 12px; margin: 24px 0 16px; }
+  .phase-banner h2 { font-size: 22px; }
+  .phase-banner .timeline { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+
+  .step { background: white; border: 1px solid #E2E8F0; border-radius: 10px; padding: 20px 24px; margin: 12px 0; }
+  .step-num { display: inline-block; width: 28px; height: 28px; border-radius: 14px; background: #1B2A4A; color: white; text-align: center; line-height: 28px; font-weight: 700; font-size: 13px; margin-right: 10px; }
+  .step h3 { display: inline; font-size: 16px; color: #1B2A4A; }
+  .step p { margin-top: 8px; font-size: 14px; color: #64748B; }
+  .step code { background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 13px; color: #C75B12; }
+  .step .cost { display: inline-block; margin-top: 8px; background: #FEF3E2; color: #D97706; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+
+  .code-block { background: #1B2A4A; color: #E2E8F0; padding: 16px 20px; border-radius: 8px; margin: 12px 0; font-family: 'Consolas', monospace; font-size: 13px; overflow-x: auto; white-space: pre; line-height: 1.8; }
+  .code-block .comment { color: #64748B; }
+  .code-block .string { color: #C75B12; }
+  .code-block .keyword { color: #60A5FA; }
+
+  .callout { background: #FFF7ED; border-left: 4px solid #C75B12; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+  .callout strong { color: #C75B12; }
+
+  .checklist { margin: 12px 0; }
+  .checklist li { list-style: none; padding: 6px 0; font-size: 14px; }
+  .checklist li::before { content: "☐ "; color: #C75B12; font-weight: 700; }
+
+  .divider { border: none; border-top: 2px solid #E2E8F0; margin: 32px 0; }
+
+  h2.section { font-size: 20px; color: #1B2A4A; margin: 28px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #C75B12; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .grid-2 .card { background: white; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px; }
+  .grid-2 .card h4 { color: #1B2A4A; font-size: 14px; margin-bottom: 6px; }
+  .grid-2 .card p { font-size: 13px; color: #64748B; }
+
+  @media (max-width: 640px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .container { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>FORGE.AI</h1>
+  <p>Launch Action Plan — From Prototype to Production</p>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════ -->
+<!-- PHASE 0: THIS WEEK -->
+<!-- ═══════════════════════════════════ -->
+
+<div class="phase-banner">
+  <h2>Phase 0: Live This Week</h2>
+  <div class="timeline">Days 1-3 — Get a real phone number answering calls with AI</div>
+</div>
+
+<div class="step">
+  <span class="step-num">1</span>
+  <h3>Create a Twilio Account</h3>
+  <p>Go to <code>twilio.com</code> and sign up. You'll need a credit card but the trial gives you $15 free. Buy a local Salem number — look for a (503) number, ideally with "FORGE" in it if available.</p>
+  <span class="cost">Cost: $1/month for number + ~$0.02/min for calls</span>
+</div>
+
+<div class="step">
+  <span class="step-num">2</span>
+  <h3>Set Up Twilio Studio Flow (The AI IVR)</h3>
+  <p>Twilio Studio is a visual drag-and-drop builder. No code needed for the basic version. Create a flow with this menu structure:</p>
+  <div class="code-block"><span class="comment">// Forge.AI Phone Menu Structure</span>
+
+<span class="string">"Thank you for calling Forge.AI, your downtown Salem
+community assistant. Powered by The Forge at 285 Liberty Street."</span>
+
+<span class="keyword">Press 1:</span> Downtown Info & Directions
+  → <span class="comment">Connect to AI voice (Twilio + Claude API)</span>
+  → <span class="comment">OR forward to a Google Voice number as interim</span>
+
+<span class="keyword">Press 2:</span> Report a Safety Concern
+  → <span class="string">"Please describe your concern after the beep.
+     Your report will be sent to our dispatch team
+     and Salem PD non-emergency."</span>
+  → <span class="comment">Records voicemail → emails transcript to dispatch</span>
+
+<span class="keyword">Press 3:</span> Tenant Support
+  → <span class="comment">Forwards to Clutch Property Management line</span>
+
+<span class="keyword">Press 4:</span> City Council Message
+  → <span class="string">"Leave a message for your City Councilor.
+     Your feedback helps shape downtown Salem."</span>
+  → <span class="comment">Records → emails to council@forgesalem.com</span>
+
+<span class="keyword">Press 0:</span> Live Person
+  → <span class="comment">Forwards to your cell or office during hours</span>
+  → <span class="comment">Goes to voicemail after hours</span></div>
+
+  <div class="callout">
+    <strong>Pro tip:</strong> You don't need full AI voice on Day 1. Start with a professional IVR greeting + voicemail recording for reports. The voicemail transcriptions get emailed to you automatically. You can add Claude-powered voice AI in Phase 1.
+  </div>
+</div>
+
+<div class="step">
+  <span class="step-num">3</span>
+  <h3>Record a Professional Greeting</h3>
+  <p>Record (or use ElevenLabs/PlayHT to generate) a professional AI-sounding greeting. Upload it to Twilio Studio as the welcome message. Keep it under 20 seconds.</p>
+</div>
+
+<div class="step">
+  <span class="step-num">4</span>
+  <h3>Set Up Email Routing</h3>
+  <p>Create these email addresses (or aliases) for report routing:</p>
+  <ul class="checklist">
+    <li><code>dispatch@forgesalem.com</code> — All reports land here</li>
+    <li><code>safety@forgesalem.com</code> — Forwards to Salem PD non-emergency + your team</li>
+    <li><code>council@forgesalem.com</code> — City Council feedback aggregation</li>
+    <li><code>tenants@forgesalem.com</code> — Clutch Property Management</li>
+  </ul>
+  <p style="margin-top:8px;">Twilio's voicemail transcription feature automatically emails the text of each call to these addresses.</p>
+</div>
+
+<div class="step">
+  <span class="step-num">5</span>
+  <h3>Generate & Print QR Codes</h3>
+  <p>Create QR codes that link to <code>tel:+1503XXXFORGE</code> (your Twilio number). Print on weatherproof signage. Deploy at:</p>
+  <ul class="checklist">
+    <li>The Forge — front entrance, each floor, restrooms</li>
+    <li>Bus stops on Liberty St and nearby transit stops</li>
+    <li>Parking garages near downtown</li>
+    <li>Other Clutch properties (start with 5-10 locations)</li>
+    <li>City Hall bulletin board (with council permission)</li>
+  </ul>
+  <span class="cost">Cost: ~$3-5 per weatherproof sign × 20 signs = $60-100</span>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════ -->
+<!-- PHASE 1: WEEKS 1-4 -->
+<!-- ═══════════════════════════════════ -->
+
+<div class="phase-banner" style="background: #2563EB;">
+  <h2>Phase 1: Web App + AI Chat (Weeks 1-4)</h2>
+  <div class="timeline">Build the real forgesalem.com web experience</div>
+</div>
+
+<h2 class="section">Option A: Hire a Developer ($8-15K)</h2>
+
+<div class="step">
+  <span class="step-num">A1</span>
+  <h3>What to Build</h3>
+  <p>The React prototype I created is your design spec. A developer takes that and builds the production version with:</p>
+  <ul class="checklist">
+    <li>Next.js app deployed on Vercel (free tier to start)</li>
+    <li>Supabase for database (free tier handles thousands of users)</li>
+    <li>Claude API for the AI chat ($0.003-0.015 per conversation)</li>
+    <li>Twilio integration for the phone system</li>
+    <li>Admin dashboard to view reports</li>
+  </ul>
+</div>
+
+<div class="step">
+  <span class="step-num">A2</span>
+  <h3>Where to Find a Developer</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Local (Salem/Portland)</h4>
+      <p>Post on Portland Tech Slack, PDX Web Dev meetup, or Willamette University CS department. Rate: $75-150/hr.</p>
+    </div>
+    <div class="card">
+      <h4>Freelance Platforms</h4>
+      <p>Upwork or Toptal. Search for "Next.js + AI integration." Budget $8-15K for full MVP. Rate: $50-100/hr.</p>
+    </div>
+  </div>
+</div>
+
+<h2 class="section">Option B: No-Code / Low-Code (Faster, $500-2K)</h2>
+
+<div class="step">
+  <span class="step-num">B1</span>
+  <h3>Use Cursor or Bolt.new + Claude</h3>
+  <p>Tools like <code>cursor.com</code> (AI code editor) or <code>bolt.new</code> (AI app builder) can take the React prototype and turn it into a deployed app with minimal coding knowledge. You paste in the prototype, describe what you want, and the AI builds the backend.</p>
+  <div class="callout">
+    <strong>Fastest path:</strong> Use Bolt.new to deploy the prototype as a live web app in under an hour. Then iteratively add the AI chat backend and report submission forms. This gets you a working URL to put on your QR codes immediately.
+  </div>
+</div>
+
+<div class="step">
+  <span class="step-num">B2</span>
+  <h3>Alternatives That Work</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Voiceflow + Twilio</h4>
+      <p>Voiceflow.com builds AI chatbots and voice bots visually. Connect to Twilio for phone. Has Claude integration built in. $50/mo.</p>
+    </div>
+    <div class="card">
+      <h4>Bland.ai for Phone AI</h4>
+      <p>bland.ai provides AI phone agents out of the box. You define the persona ("Forge.AI downtown Salem assistant"), give it your business data, and it handles calls. $0.09/min.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════ -->
+<!-- PHASE 2: SCALE -->
+<!-- ═══════════════════════════════════ -->
+
+<div class="phase-banner" style="background: #059669;">
+  <h2>Phase 2: Scale & Monetize (Weeks 5-10)</h2>
+  <div class="timeline">Add the data layer and revenue streams</div>
+</div>
+
+<div class="step">
+  <span class="step-num">1</span>
+  <h3>Data Dashboard for City & Businesses</h3>
+  <p>Every call, chat, and report generates data. Build a simple dashboard showing: number of reports by category, top concerns by week, call volume trends, most-asked questions. This is what you pitch to City Council — "We're giving you real-time community intelligence."</p>
+</div>
+
+<div class="step">
+  <span class="step-num">2</span>
+  <h3>Business Directory Monetization</h3>
+  <p>Offer featured listings to Forge tenants and downtown businesses. $50-200/month for premium placement in the directory and AI recommendations. Start by offering it free to Forge tenants, then convert to paid as traffic grows.</p>
+</div>
+
+<div class="step">
+  <span class="step-num">3</span>
+  <h3>City Partnership</h3>
+  <p>Pitch the data dashboard to the City of Salem as a downtown intelligence tool. They may fund it through the downtown improvement district or urban renewal funds. The pitch deck I created is ready for this meeting.</p>
+</div>
+
+<div class="step">
+  <span class="step-num">4</span>
+  <h3>Expand QR Network</h3>
+  <p>Go from 20 signs to 50+. Add QR codes to Clutch Property Management lease packets, tenant welcome kits, and all 26 properties. Every QR scan is a data point showing community engagement.</p>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════ -->
+<!-- ACCOUNTS & SERVICES CHECKLIST -->
+<!-- ═══════════════════════════════════ -->
+
+<h2 class="section">Accounts & Services to Set Up</h2>
+
+<div class="grid-2">
+  <div class="card">
+    <h4>Day 1 (Required)</h4>
+    <ul class="checklist">
+      <li>Twilio account — twilio.com</li>
+      <li>Buy (503) phone number</li>
+      <li>Domain: forgesalem.com (if not owned)</li>
+      <li>Email: dispatch@forgesalem.com</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>Week 1 (Recommended)</h4>
+    <ul class="checklist">
+      <li>Anthropic API key — console.anthropic.com</li>
+      <li>Vercel account — vercel.com (free)</li>
+      <li>Supabase account — supabase.com (free)</li>
+      <li>QR code printing order</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>Week 2-4 (Nice to Have)</h4>
+    <ul class="checklist">
+      <li>Bland.ai or Voiceflow (AI voice)</li>
+      <li>PostHog analytics — posthog.com (free)</li>
+      <li>ElevenLabs (voice generation)</li>
+      <li>Mapbox (maps) — mapbox.com (free tier)</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>Ongoing Costs (Estimated)</h4>
+    <ul class="checklist" style="list-style:none;">
+      <li style="padding:3px 0;">Twilio: $1/mo + usage (~$20-50)</li>
+      <li style="padding:3px 0;">Claude API: $50-200/mo at scale</li>
+      <li style="padding:3px 0;">Hosting: $0-20/mo (Vercel free tier)</li>
+      <li style="padding:3px 0;">Total: ~$70-270/month</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div style="text-align:center; padding: 24px 0; color: #64748B; font-size: 13px;">
+  <strong style="color:#C75B12;">Forge.AI</strong> — Clutch Industries<br>
+  clutchindustries.com &bull; forgesalem.com &bull; clutchpropertymanagement.com
+</div>
+
+</div>
+</body>
+</html>
